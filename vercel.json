@@ -1,0 +1,21 @@
+{
+  "functions": {
+    "api/linkedin-post.py": {
+      "runtime": "python3.9"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/linkedin-post",
+      "schedule": "0 9 * * 2"
+    }
+  ],
+  "env": {
+    "CLIENT_ID": "@linkedin_client_id",
+    "CLIENT_SECRET": "@linkedin_client_secret", 
+    "ACCESS_TOKEN": "@linkedin_access_token",
+    "REFRESH_TOKEN": "@linkedin_refresh_token",
+    "PERSON_ID": "@linkedin_person_id",
+    "GEMINI_API_KEY": "@gemini_api_key"
+  }
+}
