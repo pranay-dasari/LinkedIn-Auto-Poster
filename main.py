@@ -77,12 +77,24 @@ class LinkedInPoster:
                 activity_id = post_urn.split(':')[-1]
                 public_url = f"https://www.linkedin.com/feed/update/urn:li:activity:{activity_id}/"
                 
+                # Save the posted URL to prevent duplicates
+                story_url = story_data.get('link_url')
+                if story_url:
+                    try:
+                        # Import and use AIFetcher to save the URL
+                        from ai_fetcher import AIFetcher
+                        ai_fetcher = AIFetcher()
+                        ai_fetcher._save_posted_url(story_url)
+                        logger.info(f"💾 Saved posted URL to prevent duplicates: {story_url}")
+                    except Exception as e:
+                        logger.warning(f"Failed to save posted URL: {e}")
+                
                 return {
                     'success': True,
                     'post_urn': post_urn,
                     'public_url': public_url,
                     'story_title': story_data.get('heading'),
-                    'story_url': story_data.get('link_url')
+                    'story_url': story_url
                 }
             else:
                 return {
